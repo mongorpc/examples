@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # MongoDB Replica Set for Change Streams support
+  mongo:
+    image: mongo:7.0
+    command: [ "--replSet", "rs0", "--bind_ip_all", "--port", "27017" ]
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: test $$(echo "rs.initiate({_id:'rs0',members:[{_id:0,host:\"mongo:27017\"}]}).ok || rs.status().ok" | mongosh --port 27017 --quiet) -eq 1
+      interval: 10s
+      start_period: 30s
+    volumes:
+      - mongo_data:/data/db
+
+  # MongoRPC Server
+  mongorpc:
+    image: mongorpc/mongorpc:latest # Assuming local build or pulled image
+    # For local development with compiled binary, you might comment this out and run locally
+    # But for a complete example, we can use a build context or image.
+    # We will assume the user runs the server locally for now, 
+    # OR we can build it from the parent context if we were in the monorepo.
+    # Since this is a separate repo, we will use a pre-built image or build from context if mapped.
+    # For this example suite, let's provide the configuration but comment it out 
+    # so the user can run the binary from the root if they prefer, or uncomment to use docker.
+    # build: ../../ # Context is tricky here as we are in a separate repo.
+    ports:
+      - "50051:50051"
+      - "9090:9090" # Metrics
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/?replicaSet=rs0
+      - MONGORPC_ADDRESS=0.0.0.0:50051
+      - MONGORPC_ADMIN_KEY=secret
+      - MONGORPC_ADMIN_SECRET=secret
+    volumes:
+      - ./rules.yaml:/app/rules.yaml
+    command:
+      - "/bin/mongorpc-server"
+      - "--address=0.0.0.0:50051"
+      - "--mongodb-uri=mongodb://mongo:27017/?replicaSet=rs0"
+      - "--admin-key=secret"
+      - "--admin-secret=secret"
+      - "--rules=/app/rules.yaml"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

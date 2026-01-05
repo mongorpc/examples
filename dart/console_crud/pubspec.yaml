@@ -1,0 +1,8 @@
+name: console_crud
+description: A simple command-line application.
+version: 1.0.0
+environment:
+  sdk: ^3.0.0
+dependencies:
+  mongorpc_dart:
+    path: /Users/satishbabariya/Documents/mongorpc-dart

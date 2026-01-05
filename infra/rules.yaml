@@ -1,0 +1,29 @@
+rules:
+  # 1. Allow all operations on example_db (Demo Mode) - MUST BE FIRST
+  - path: "*"
+    operation: "*"
+    allow: "true"  
+  - path: "*/*"
+    operation: "*"
+    allow: "true"
+
+  # 2. Allow all read/list by default (Public Read)
+  - path: "*/*"
+    operation: "read"
+    allow: "true"
+  - path: "*/*"
+    operation: "list"
+    allow: "true"
+
+  # 3. Allow creation only if authenticated
+  - path: "*/*"
+    operation: "create"
+    allow: "has(auth.userId)"
+
+  # 4. Allow update/delete only if owner or admin
+  - path: "*/*"
+    operation: "update"
+    allow: "resource.ownerId == auth.userId || auth.isAdmin"
+  - path: "*/*"
+    operation: "delete"
+    allow: "resource.ownerId == auth.userId || auth.isAdmin"
