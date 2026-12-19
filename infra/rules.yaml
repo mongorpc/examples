@@ -18,7 +18,9 @@ rules:
   # (server 2.0.1+), and an update may not hand a todo to someone else.
   - path: "examples/todos"
     operation: update
-    allow: "existing.owner == auth.userId && !('$set' in incoming && 'owner' in incoming['$set'])"
+    # Only the listed operators are allowed, and none may touch `owner`
+    # ($set, $unset and $rename of owner are all refused).
+    allow: "existing.owner == auth.userId && incoming.all(op, op in ['$set', '$unset', '$inc', '$push', '$pull', '$addToSet'] && !('owner' in incoming[op]))"
   - path: "examples/todos"
     operation: delete
     allow: "existing.owner == auth.userId"
