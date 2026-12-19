@@ -1,29 +1,52 @@
+# Security rules for the examples (database "examples").
+#
+# Every request is denied unless a rule below allows it. Admin credentials
+# (admin key and secret, or a JWT with `admin: true`) bypass rules, which is
+# how the admin examples create collections and indexes.
+#
+# `auth.userId` is the verified JWT's `sub` claim. Mint a token with
+#   node infra/token.mjs alice
 rules:
-  # 1. Allow all operations on example_db (Demo Mode) - MUST BE FIRST
-  - path: "*"
-    operation: "*"
-    allow: "true"  
-  - path: "*/*"
-    operation: "*"
+  # todos: each user sees and creates only their own.
+  - path: "examples/todos"
+    operation: read
+    allow: "existing.owner == auth.userId"
+  - path: "examples/todos"
+    operation: create
+    allow: "auth.userId != '' && incoming.owner == auth.userId"
+  # Update and delete rules are checked against each stored document
+  # (server 2.0.1+), and an update may not hand a todo to someone else.
+  - path: "examples/todos"
+    operation: update
+    allow: "existing.owner == auth.userId && !('$set' in incoming && 'owner' in incoming['$set'])"
+  - path: "examples/todos"
+    operation: delete
+    allow: "existing.owner == auth.userId"
+
+  # messages: a shared chat room. Anyone signed in can read and post, as
+  # themselves.
+  - path: "examples/messages"
+    operation: read
+    allow: "auth.userId != ''"
+  - path: "examples/messages"
+    operation: create
+    allow: "auth.userId != '' && incoming.sender == auth.userId"
+
+  # products: public catalogue, written by admins only (no create rule).
+  - path: "examples/products"
+    operation: read
     allow: "true"
 
-  # 2. Allow all read/list by default (Public Read)
-  - path: "*/*"
-    operation: "read"
-    allow: "true"
-  - path: "*/*"
-    operation: "list"
-    allow: "true"
-
-  # 3. Allow creation only if authenticated
-  - path: "*/*"
-    operation: "create"
-    allow: "has(auth.userId)"
-
-  # 4. Allow update/delete only if owner or admin
-  - path: "*/*"
-    operation: "update"
-    allow: "resource.ownerId == auth.userId || auth.isAdmin"
-  - path: "*/*"
-    operation: "delete"
-    allow: "resource.ownerId == auth.userId || auth.isAdmin"
+  # visitors and notes: any signed-in user (Dart and Swift quickstarts).
+  - path: "examples/visitors"
+    operation: read
+    allow: "auth.userId != ''"
+  - path: "examples/visitors"
+    operation: create
+    allow: "auth.userId != ''"
+  - path: "examples/notes"
+    operation: read
+    allow: "auth.userId != ''"
+  - path: "examples/notes"
+    operation: create
+    allow: "auth.userId != ''"

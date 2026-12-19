@@ -1,15 +1,8 @@
-# MongoRPC Swift CLI
+# Swift CLI
 
-A simple CLI tool demonstrating the Swift Client.
+Adds a note and lists notes with `mongorpc-swift`.
 
-## Setup
-
-1. **Build**
-   ```bash
-   swift build
-   ```
-
-2. **Run**
-   ```bash
-   swift run
-   ```
+```bash
+export MONGORPC_TOKEN=$(node ../../infra/token.mjs alice)
+swift run
+```

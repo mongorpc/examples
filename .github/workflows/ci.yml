@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, to catch breaking SDK releases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs the examples against MongoDB and a MongoRPC server built from the
+  # server's main branch, checking that each SDK works and that the rules
+  # keep users apart. Building also type-checks every example.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mongorpc/mongorpc
+          path: .server
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dart-lang/setup-dart@v1
+
+      - name: Start MongoDB as a single-node replica set
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 30); do
+            docker exec mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]}).ok' && break || sleep 2
+          done
+
+      - name: Start MongoRPC
+        working-directory: .server
+        run: |
+          go build -o /tmp/mongorpc ./cmd/server
+          /tmp/mongorpc \
+            --address 127.0.0.1:50051 \
+            --mongodb-uri 'mongodb://localhost:27017/?replicaSet=rs0' \
+            --database examples \
+            --jwt-secret dev-jwt-secret-change-me \
+            --admin-key dev-admin-key --admin-secret dev-admin-secret \
+            --rules "$GITHUB_WORKSPACE/infra/rules.yaml" \
+            --cors-origins http://localhost:5173 \
+            --mcp > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:50051/ && break || sleep 1; done
+
+      - name: Go examples build and vet
+        run: for d in go/*/; do (cd "$d" && go vet ./... && go build ./...); done
+
+      - name: TypeScript examples install and type-check
+        run: |
+          for d in ts/*/; do (cd "$d" && npm ci && npm run typecheck); done
+          (cd ts/browser-todo && npm run build)
+
+      - name: Dart example analyze
+        working-directory: dart/console_crud
+        run: dart pub get && dart analyze --fatal-infos
+
+      - name: Run the examples
+        run: bash e2e/run.sh
+
+      - name: Server log
+        if: failure()
+        run: cat /tmp/server.log
+
+  swift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Swift CLI
+        working-directory: swift/CLI
+        run: swift build

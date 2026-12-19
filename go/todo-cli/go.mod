@@ -2,7 +2,7 @@ module github.com/mongorpc/examples/go/todo-cli
 
 go 1.25.0
 
-require github.com/mongorpc/mongorpc-go v1.0.0
+require github.com/mongorpc/mongorpc-go/v2 v2.0.0
 
 require (
 	golang.org/x/net v0.57.0 // indirect
