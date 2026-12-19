@@ -57,7 +57,7 @@ Every example reads `MONGORPC_ADDRESS` (default `localhost:50051`) and `MONGORPC
 
 ## About the rules
 
-[infra/rules.yaml](infra/rules.yaml) gives each user their own todos: reads are checked per document (`existing.owner == auth.userId`) and creates must set `owner` to the caller. Update and delete rules in server 2.0 see the request, not the stored document, so they only require a signed-in user and forbid changing `owner`. See the [rules docs](https://mongorpc.github.io/docs/auth-and-rules/).
+[infra/rules.yaml](infra/rules.yaml) gives each user their own todos. Reads, updates and deletes are checked against each stored document (`existing.owner == auth.userId`), creates must set `owner` to the caller, and an update cannot change `owner`. See the [rules docs](https://mongorpc.github.io/docs/auth-and-rules/).
 
 ## Tests
 

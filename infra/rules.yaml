@@ -14,15 +14,14 @@ rules:
   - path: "examples/todos"
     operation: create
     allow: "auth.userId != '' && incoming.owner == auth.userId"
-  # Update and delete rules see the request (`incoming`), not the stored
-  # document, so they cannot check the owner yet. Signed-in users only, and
-  # an update may not hand a todo to someone else.
+  # Update and delete rules are checked against each stored document
+  # (server 2.0.1+), and an update may not hand a todo to someone else.
   - path: "examples/todos"
     operation: update
-    allow: "auth.userId != '' && !('$set' in incoming && 'owner' in incoming['$set'])"
+    allow: "existing.owner == auth.userId && !('$set' in incoming && 'owner' in incoming['$set'])"
   - path: "examples/todos"
     operation: delete
-    allow: "auth.userId != ''"
+    allow: "existing.owner == auth.userId"
 
   # messages: a shared chat room. Anyone signed in can read and post, as
   # themselves.

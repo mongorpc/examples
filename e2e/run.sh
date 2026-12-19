@@ -29,6 +29,12 @@ step "Rules: bob cannot read alice's todos"
 if MONGORPC_TOKEN=$bob go run . list | grep -q "e2e go todo"; then fail "bob can read alice's todo"; fi
 echo "ok"
 
+step "Rules: bob cannot change or delete alice's todo"
+if MONGORPC_TOKEN=$bob go run . done "$id" 2>/dev/null; then fail "bob updated alice's todo"; fi
+if MONGORPC_TOKEN=$bob go run . delete "$id" 2>/dev/null; then fail "bob deleted alice's todo"; fi
+MONGORPC_TOKEN=$alice go run . list | grep "e2e go todo" >/dev/null || fail "alice's todo is gone"
+echo "ok"
+
 step "Rules: no token, no access"
 if MONGORPC_TOKEN=not.a.jwt go run . list 2>/dev/null; then fail "an invalid token was accepted"; fi
 echo "ok"
