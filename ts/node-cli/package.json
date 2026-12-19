@@ -1,19 +1,17 @@
 {
-  "name": "cli",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "mongorpc-example-node-cli",
+  "private": true,
+  "type": "module",
+  "description": "Todo CLI on MongoRPC with @mongorpc/client",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "tsx index.ts",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@mongorpc/client": "file:../../../mongorpc-js"
+    "@mongorpc/client": "^2.0.0"
   },
   "devDependencies": {
-    "@types/node": "^25.0.3",
+    "@types/node": "^22.10.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }

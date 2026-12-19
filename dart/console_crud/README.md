@@ -1,20 +1,8 @@
-# MongoRPC Dart Console CRUD
+# Console CRUD (Dart)
 
-A simple command-line application demonstrating CRUD operations with the MongoRPC Dart Client.
+Inserts a visitor and lists the latest five, newest first, with `mongorpc_dart`. The same API works in Flutter.
 
-## Setup
-
-1. **Install dependencies**
-   ```bash
-   dart pub get
-   ```
-
-2. **Run**
-   ```bash
-   dart run
-   ```
-
-## Features
-- Connecting to MongoRPC Server
-- Inserting a document
-- Querying documents with filter and sort
+```bash
+export MONGORPC_TOKEN=$(node ../../infra/token.mjs alice)
+dart run
+```

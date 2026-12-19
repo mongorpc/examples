@@ -1,24 +1,10 @@
-# MongoRPC Node CLI
+# Todo CLI (Node)
 
-A simple TypeScript CLI demonstrating MongoRPC Client usage.
+The todo list with `@mongorpc/client` in Node. The client speaks the Connect protocol over `fetch`, so the same code runs in Deno, Bun and edge runtimes.
 
-## Setup
-
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
-   *Note: Uses locally linked version of `@mongorpc/client`.*
-
-2. **Run**
-   ```bash
-   npm start
-   # or
-   npx tsx index.ts
-   ```
-
-## Commands
-* `list`: List all todos
-* `add <text>`: Add a new todo
-* `toggle <id>`: Toggle completion status
-* `exit`: Quit
+```bash
+npm install
+export MONGORPC_TOKEN=$(node ../../infra/token.mjs alice)
+npm start                       # interactive
+npm start -- add "Buy milk"     # or one command per run
+```

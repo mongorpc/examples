@@ -2,8 +2,8 @@ github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek
 github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/mongorpc/mongorpc-go v1.0.0 h1:vbi38Jj8EPuJ5YQGn/mGuV/W4hWPMuyQj8H8EjN428o=
-github.com/mongorpc/mongorpc-go v1.0.0/go.mod h1:8M/Qm6I6MBnUCDtahUAK0LnIAyPiJkyFs/rUpy84euk=
+github.com/mongorpc/mongorpc-go/v2 v2.0.0 h1:JgYxAWBaJCuBatNsenvNSw6/5pmHssoXThbXTRtASBI=
+github.com/mongorpc/mongorpc-go/v2 v2.0.0/go.mod h1:YYGiFqZz4/wunUyw/bvF5g340qHa7TM9rCPE53F2P6g=
 golang.org/x/net v0.57.0 h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=
 golang.org/x/net v0.57.0/go.mod h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=
 golang.org/x/sys v0.47.0 h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=

@@ -1,24 +1,12 @@
-# MongoRPC Go Todo CLI
+# Todo CLI (Go)
 
-A simple CLI application demonstrating standard CRUD operations using the MongoRPC Go Client.
+A todo list with the Go SDK (`github.com/mongorpc/mongorpc-go/v2`). Shows JWT sign-in, owner-based rules and an idempotent update.
 
-## Prerequisites
-- MongoRPC Server running (see `../../infra`)
+```bash
+export MONGORPC_TOKEN=$(node ../../infra/token.mjs alice)
+go run .                 # interactive: list, add <text>, done <id>, delete <id>, exit
+go run . add "Buy milk"  # or one command per run
+go run . list
+```
 
-## Usage
-
-1. **Install dependencies**
-   ```bash
-   go mod tidy
-   ```
-
-2. **Run the CLI**
-   ```bash
-   go run main.go
-   ```
-
-3. **Commands**
-   - `list`: Show all todos
-   - `add <text>`: Create a new todo
-   - `done <id>`: Mark a todo as completed
-   - `delete <id>`: Delete a todo
+Start the server first: see the [main README](../../README.md).

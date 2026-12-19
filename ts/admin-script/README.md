@@ -1,15 +1,8 @@
-# MongoRPC Node Admin Script
+# Admin script (Node)
 
-Demonstrates how to use the Admin SDK in TypeScript.
+Creates the `analytics` collection and its indexes with `MongoRPCAdminClient`. Keep admin credentials on the server side: they bypass security rules.
 
-## Setup
-
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-2. **Run**
-   ```bash
-   npx tsx index.ts
-   ```
+```bash
+npm install
+npm start
+```

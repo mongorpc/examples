@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MongoRPC offline todos</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; color: #1f2328; }
+      h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+      #status { color: #59636e; font-size: .875rem; margin-bottom: 1rem; }
+      form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+      input[type=text] { flex: 1; padding: .5rem; font: inherit; }
+      button { font: inherit; padding: .5rem .75rem; cursor: pointer; }
+      ul { list-style: none; padding: 0; }
+      li { display: flex; align-items: center; gap: .5rem; padding: .375rem 0; border-bottom: 1px solid #eee; }
+      li.done span { text-decoration: line-through; color: #59636e; }
+      li span { flex: 1; }
+      li.pending span::after { content: " (not synced yet)"; color: #9a6700; font-size: .75rem; }
+      #signin { display: none; }
+      code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>Todos</h1>
+    <div id="status">Connecting…</div>
+
+    <form id="signin">
+      <input type="text" id="token" placeholder="Paste a JWT from: node infra/token.mjs alice" autocomplete="off" />
+      <button>Sign in</button>
+    </form>
+
+    <div id="app" hidden>
+      <form id="add">
+        <input type="text" id="title" placeholder="What needs doing?" autocomplete="off" required />
+        <button>Add</button>
+      </form>
+      <ul id="list"></ul>
+      <p><button id="signout" type="button">Sign out</button></p>
+      <p style="color:#59636e;font-size:.875rem">Try it: open DevTools, set the network to Offline, add and tick todos, then go back online.</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
